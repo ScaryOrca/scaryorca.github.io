@@ -111,13 +111,16 @@ Components live in `templates/components.html` and are global:
 ## Deploying to GitHub Pages
 
 `zola build` produces a self-contained `public/` folder (already ignored by
-git). Either:
+git). The workflow in `.github/workflows/pages.yml` installs Zola 0.23.6,
+runs `zola build`, and deploys `public/` with GitHub Pages.
 
-1. **GitHub Actions (recommended):** add a workflow that installs Zola,
-   runs `zola build`, and deploys `public/` with `actions/deploy-pages`, with
-   Pages set to deploy from GitHub Actions.
-2. **Branch deploy:** run `zola build` locally and publish the contents of
-   `public/` to a `gh-pages` branch, then set Pages to deploy from that branch.
+1. Push to `main`.
+2. Repo **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+3. The push (or **Actions → Deploy to GitHub Pages → Run workflow**) builds and
+   deploys the site.
+4. For a custom domain, set it under **Settings → Pages → Custom domain** and
+   point your DNS records at GitHub Pages. With an Actions deployment no `CNAME`
+   file is required.
 
-For a custom domain add a `CNAME` file containing your domain to `static/` so
-Zola copies it into `public/`, then point your DNS records at GitHub Pages.
+Alternative without Actions: run `zola build` locally, publish the contents of
+`public/` to a `gh-pages` branch, and deploy Pages from that branch.
