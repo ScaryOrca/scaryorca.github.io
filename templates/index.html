@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+{% set home = get_section(path="_index.md") %}
+{% set projects = get_section(path="projects/_index.md") %}
+{% set posts = get_section(path="posts/_index.md") %}
+
+<section class="hero">
+	<div class="hero-copy">
+		<h1>{{ home.extra.headline | default(value=config.extra.headline) | safe }}</h1>
+		<p class="lead">{{ home.extra.lead | default(value=config.extra.lead) }}</p>
+		<a class="button" href="#projects">Browse projects</a>
+	</div>
+	<figure class="dither-figure">
+		<img
+			src="{{ get_url(path='assets/dither-orca.webp') }}"
+			width="520"
+			height="347"
+			alt="One-bit dithered photograph of a body of water, with no orca in sight."
+		>
+		<figcaption>
+			<span>too slow</span>
+		</figcaption>
+	</figure>
+</section>
+
+<section class="section" id="projects">
+	<div class="section-head">
+		<h2>Projects</h2>
+	</div>
+	<div class="card-grid">
+		{% for page in projects.pages %}
+			{{ <card href={page.permalink} index={loop.index} badge={page.extra.category | default(value="Project")} title={page.title} summary={page.description} hidden_name={page.title} /> }}
+		{% endfor %}
+	</div>
+</section>
+
+<section class="section" id="posts">
+	<div class="section-head">
+		<h2>Posts</h2>
+	</div>
+	<div class="card-grid">
+		{% for page in posts.pages %}
+			{{ <card href={page.permalink} index={loop.index} badge={page.date | date(format="%Y-%m-%d")} title={page.title} summary={page.description} hidden_name={page.title} /> }}
+		{% endfor %}
+	</div>
+</section>
+{% endblock content %}

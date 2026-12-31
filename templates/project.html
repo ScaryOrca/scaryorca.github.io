@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page.title }} — {{ config.title }}{% endblock title %}
+{% block description %}{{ page.description | default(value=config.description) }}{% endblock description %}
+
+{% block content %}
+<article class="post">
+	<header class="post-header">
+		<a class="back-link" href="{{ get_url(path='@/_index.md') }}#projects">All projects</a>
+		<p class="kicker">Projects{% if page.extra.kicker is defined %} / {{ page.extra.kicker }}{% endif %}</p>
+		<h1>{{ page.title }}</h1>
+		{% if page.description %}
+			<p class="post-lead">{{ page.description }}</p>
+		{% endif %}
+		{% if page.extra.tags is defined %}
+			<div class="post-meta">
+				{% for tag in page.extra.tags %}
+					<span class="tag">{{ tag }}</span>
+				{% endfor %}
+			</div>
+		{% endif %}
+		{% if page.extra.links is defined %}
+			<div class="post-actions">
+				{% for link in page.extra.links %}
+					<a class="button" href="{{ link.url }}">{{ link.label }}</a>
+				{% endfor %}
+			</div>
+		{% endif %}
+	</header>
+
+	<div class="post-body">
+		{{ page.content | safe }}
+	</div>
+
+	<footer class="post-footer">
+		<a class="back-link" href="{{ get_url(path='@/_index.md') }}#projects">Back to all projects</a>
+	</footer>
+</article>
+{% endblock content %}

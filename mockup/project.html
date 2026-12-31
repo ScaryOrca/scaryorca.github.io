@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>Project One &mdash; ScaryOrca</title>
+		<meta name="description" content="Sample project page: a fast, dependency-free static site builder.">
+		<link rel="stylesheet" href="./assets/style.css">
+	</head>
+	<body>
+		<header class="site-header">
+			<a class="brand" href="./index.html">ScaryOrca</a>
+			<nav aria-label="Main">
+				<ul class="links">
+					<li><a href="./index.html#projects">Projects</a></li>
+					<li><a href="./index.html#posts">Posts</a></li>
+				</ul>
+			</nav>
+		</header>
+
+		<main>
+			<!-- Project page: sample copy, replace with real content -->
+			<article class="post">
+				<header class="post-header">
+					<a class="back-link" href="./index.html#projects">All projects</a>
+					<p class="kicker">Projects / CLI tool</p>
+					<h1>Project One</h1>
+					<p class="post-lead">
+						A fast, dependency-free command-line tool that turns a folder of
+						notes into a searchable static site &mdash; in one command.
+					</p>
+					<div class="post-meta">
+						<span class="tag">TypeScript</span>
+						<span class="tag">CLI</span>
+						<span class="tag">v1.2</span>
+					</div>
+					<div class="post-actions">
+						<a class="button" href="#">Source code</a>
+						<a class="button" href="#">Documentation</a>
+					</div>
+				</header>
+
+				<div class="post-body">
+					<p>
+						Project One started because I wanted a build step that took
+						milliseconds, not minutes. It watches a directory, parses
+						Markdown, and writes plain HTML with zero runtime dependencies.
+					</p>
+					<p>
+						This is placeholder copy showing how a project write-up can
+						read. Use it to describe the problem, the approach, and what
+						you learned building it.
+					</p>
+
+					<h2>What it does</h2>
+					<ul>
+						<li>Watches a folder and rebuilds changed pages in under 50&nbsp;ms.</li>
+						<li>Outputs plain HTML and CSS with no client-side JavaScript.</li>
+						<li>Ships as a single binary via a one-line install.</li>
+					</ul>
+
+					<h2>Usage</h2>
+
+					<div class="code-block">
+						<div class="code-label">
+							<span>bash</span>
+							<span>quick start</span>
+						</div>
+						<pre><code><span class="c"># install</span>
+npm install -g project-one
+
+<span class="c"># build ./notes into ./public</span>
+project-one build notes --out public
+
+<span class="c"># or serve with live reload while writing</span>
+project-one dev notes</code></pre>
+					</div>
+
+					<h2>Under the hood</h2>
+					<p>
+						The parser is a small hand-written tokenizer, and the watcher
+						uses native file-system events instead of polling. The whole
+						thing fits in about 1,200 lines of TypeScript with only two
+						runtime dependencies.
+					</p>
+
+					<figure class="dither-figure">
+						<img
+							src="./assets/dither-orca.png"
+							width="520"
+							height="347"
+							alt="One-bit dithered photograph of a calm sea with a distant shoreline and an orca's fin barely breaking the water"
+						>
+						<figcaption>
+							<span>fig. 01 &mdash; placeholder artwork</span>
+							<span>1-bit dither</span>
+						</figcaption>
+					</figure>
+
+					<h2>Stack &amp; status</h2>
+					<p>
+						Written in TypeScript, runs on Node 20+, tested on Linux and
+						macOS. Version 1.2 is stable; the next milestone is incremental
+						builds for large sites.
+					</p>
+				</div>
+
+				<footer class="post-footer">
+					<a class="back-link" href="./index.html#projects">Back to all projects</a>
+				</footer>
+			</article>
+		</main>
+
+		<footer class="site-footer">
+			<div class="footer-inner">
+				<span>&copy; 2026 ScaryOrca</span>
+			</div>
+		</footer>
+	</body>
+</html>

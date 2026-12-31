@@ -1,0 +1,20 @@
+# Zola configuration for ScaryOrca
+base_url = "https://scaryorca.com"
+title = "ScaryOrca"
+description = "ScaryOrca — software projects"
+author = "ScaryOrca"
+default_language = "en"
+
+compile_sass = false
+build_search_index = false
+generate_feeds = true
+feed_filenames = ["atom.xml"]
+taxonomies = []
+
+[markdown]
+smart_punctuation = true
+
+[extra]
+# Home page copy
+headline = "Who am I?"
+lead = "I'm not really an orca. I'm a developer coming to terms with LLMs."

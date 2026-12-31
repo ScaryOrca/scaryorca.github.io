@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}{{ section.title }} — {{ config.title }}{% endblock title %}
+{% block description %}{{ section.description | default(value=config.description) }}{% endblock description %}
+
+{% block content %}
+<section class="section">
+	<div class="section-head">
+		<h2>{{ section.title }}</h2>
+	</div>
+	<div class="card-grid">
+		{% for page in section.pages %}
+			{% if section.extra.kind is defined and section.extra.kind == "posts" %}
+				{{ <card href={page.permalink} index={loop.index} badge={page.date | date(format="%Y-%m-%d")} title={page.title} summary={page.description} hidden_name={page.title} /> }}
+			{% else %}
+				{{ <card href={page.permalink} index={loop.index} badge={page.extra.category | default(value="Project")} title={page.title} summary={page.description} hidden_name={page.title} /> }}
+			{% endif %}
+		{% endfor %}
+	</div>
+</section>
+{% endblock content %}

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>Running models locally &mdash; ScaryOrca</title>
+		<meta name="description" content="Sample post: what it takes to run an LLM on your own hardware.">
+		<link rel="stylesheet" href="./assets/style.css">
+	</head>
+	<body>
+		<header class="site-header">
+			<a class="brand" href="./index.html">ScaryOrca</a>
+			<nav aria-label="Main">
+				<ul class="links">
+					<li><a href="./index.html#projects">Projects</a></li>
+					<li><a href="./index.html#posts">Posts</a></li>
+				</ul>
+			</nav>
+		</header>
+
+		<main>
+			<!-- Post page: sample copy, replace with real content -->
+			<article class="post">
+				<header class="post-header">
+					<a class="back-link" href="./index.html#posts">All posts</a>
+					<p class="kicker">Posts / Local models</p>
+					<h1>Running models locally</h1>
+					<p class="post-lead">
+						What it actually takes to run an LLM on your own hardware
+						&mdash; and why I think everyone building with them should try
+						it at least once.
+					</p>
+					<div class="post-meta">
+						<span class="tag"><time datetime="2026-12-31">2026-12-31</time></span>
+						<span class="tag">6 min read</span>
+						<span class="tag">Local</span>
+					</div>
+				</header>
+
+				<div class="post-body">
+					<p>
+						The first time I ran a model on my own machine, I expected it to
+						feel like a slower version of the hosted APIs. It didn&rsquo;t.
+						It felt like owning a tool. No keys, no rate limits, and nobody
+						quietly changing the weights under you at 2am.
+					</p>
+
+					<h2>Why bother</h2>
+					<p>
+						Hosted models are better at almost everything. They are also
+						someone else&rsquo;s computer. Running locally is worth it when
+						you care about privacy, offline use, or simply understanding
+						what happens between a prompt and a token. Read more in
+						<a href="./index.html#posts">the other posts</a> if you want
+						the longer version.
+					</p>
+					<ul>
+						<li><strong>Privacy</strong> &mdash; nothing leaves the machine.</li>
+						<li><strong>Cost</strong> &mdash; a fixed bill instead of a meter.</li>
+						<li><strong>Learning</strong> &mdash; you meet quantization, context limits, and memory pressure up close.</li>
+					</ul>
+
+					<h2>The short version</h2>
+					<p>
+						You need three things: a model file in a format your runtime
+						understands, enough memory to hold it, and patience. A quantized
+						7B model is a reasonable starting point on a laptop with 16&nbsp;GB
+						of RAM.
+					</p>
+
+					<div class="code-block">
+						<div class="code-label">
+							<span>bash</span>
+							<span>first run</span>
+						</div>
+						<pre><code><span class="c"># fetch a quantized model (~4 GB)</span>
+llama-cli -hf org/model-7b-instruct-GGUF \
+  -p "Explain KV caching in two sentences."
+
+<span class="c"># then watch memory, not just CPU</span>
+btop</code></pre>
+					</div>
+
+					<p>
+						That is genuinely the whole tutorial. Everything else is
+						tuning.
+					</p>
+
+					<h2>What actually surprised me</h2>
+					<p>
+						Memory bandwidth matters more than raw compute. The bottleneck
+						is rarely the matrix multiplications themselves; it is getting
+						weights from RAM into the chip fast enough. That is why a Q4
+						build can feel twice as fast as a Q8 build on the same machine.
+					</p>
+
+					<figure class="dither-figure">
+						<img
+							src="./assets/dither-orca.png"
+							width="520"
+							height="347"
+							alt="One-bit dithered photograph of a calm sea with a distant shoreline and an orca's fin barely breaking the water"
+						>
+						<figcaption>
+							<span>fig. 01 &mdash; waiting for the first token</span>
+							<span>1-bit dither</span>
+						</figcaption>
+					</figure>
+
+					<p>
+						The second surprise was how much context costs. Long chats creep
+						up in memory until, one prompt, you hit the ceiling.
+					</p>
+
+					<blockquote>
+						<p>
+							If it fits in memory and answers in under ten seconds, it is
+							fast enough to be useful.
+						</p>
+					</blockquote>
+
+					<h2>Numbers from my setup</h2>
+					<p>Rough figures on a mid-range laptop, for a 7B model:</p>
+					<ul>
+						<li><code>Q8_0</code> &mdash; about 9 tokens/s, 8.2&nbsp;GB of RAM</li>
+						<li><code>Q4_K_M</code> &mdash; about 17 tokens/s, 4.8&nbsp;GB of RAM</li>
+					</ul>
+
+					<h3>Worth it?</h3>
+					<p>
+						For serious work I still reach for the big hosted models. But
+						for drafts, private notes, and experiments, local is the first
+						thing I try. If you have been putting it off, start with the
+						smallest model that could possibly work and work up. The first
+						token is the hardest.
+					</p>
+				</div>
+
+				<footer class="post-footer">
+					<a class="back-link" href="./index.html#posts">Back to all posts</a>
+				</footer>
+			</article>
+		</main>
+
+		<footer class="site-footer">
+			<div class="footer-inner">
+				<span>&copy; 2026 ScaryOrca</span>
+			</div>
+		</footer>
+	</body>
+</html>

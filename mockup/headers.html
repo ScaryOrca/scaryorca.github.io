@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>Header options — ScaryOrca</title>
+		<link rel="stylesheet" href="./assets/style.css">
+		<link rel="stylesheet" href="./assets/headers.css">
+	</head>
+	<body class="specimens">
+		<header class="specimen-intro">
+			<p class="kicker">Mockup</p>
+			<h1>Header options</h1>
+			<p class="lead">
+				Four directions for the top of the page, same links and content as
+				<code>index.html</code>. Pick one (or a mix) and I&rsquo;ll move it
+				into the main page.
+			</p>
+		</header>
+
+		<!-- ============ A — Pixel wordmark ============ -->
+		<section class="specimen">
+			<div class="specimen-label">
+				<span class="specimen-key">A</span>
+				Pixel wordmark
+				<span class="meta">bitmap logo + blinking cursor</span>
+			</div>
+			<div class="specimen-stage">
+				<header class="hx hx-a">
+					<a class="hx-a-brand" href="./index.html">
+						<img src="./assets/wordmark.svg" alt="ScaryOrca" width="424" height="56">
+						<span class="hx-a-caret" aria-hidden="true"></span>
+					</a>
+					<nav aria-label="Main (A)">
+						<ul class="hx-links">
+							<li><a href="#projects">Projects</a></li>
+							<li><a href="#posts">Posts</a></li>
+						</ul>
+					</nav>
+				</header>
+			</div>
+			<p class="specimen-note">
+				A hand-built 5&times;7 bitmap wordmark (<code>assets/wordmark.svg</code>)
+				with a blinking block cursor, on plain white. The most overtly 1-bit
+				option; still all black and white, no serif.
+			</p>
+		</section>
+
+		<!-- ============ B — Black masthead with dithered lower edge ============ -->
+		<section class="specimen">
+			<div class="specimen-label">
+				<span class="specimen-key">B</span>
+				Black masthead
+				<span class="meta">dithered lower edge</span>
+			</div>
+			<div class="specimen-stage">
+				<header class="hx-b">
+					<div class="hx-b-inner">
+						<a class="hx-b-brand" href="./index.html">ScaryOrca</a>
+						<nav aria-label="Main (B)">
+							<ul class="hx-links hx-links--light">
+								<li><a href="#projects">Projects</a></li>
+								<li><a href="#posts">Posts</a></li>
+							</ul>
+						</nav>
+					</div>
+					<div class="hx-b-fade" aria-hidden="true"></div>
+				</header>
+			</div>
+			<p class="specimen-note">
+				Full-bleed black band with a white serif title and inverted nav. The
+				bottom edge fades out in four rows of 4px pixel dither
+				(75&rarr;50&rarr;25&rarr;12.5% black). Boldest and most print-like;
+				closest in spirit to your original black slab.
+			</p>
+		</section>
+
+		<!-- ============ C — Stepped slab ============ -->
+		<section class="specimen">
+			<div class="specimen-label">
+				<span class="specimen-key">C</span>
+				Stepped slab
+				<span class="meta">pixel staircase edge</span>
+			</div>
+			<div class="specimen-stage">
+				<header class="hx hx-c">
+					<a class="hx-c-brand" href="./index.html">ScaryOrca</a>
+					<nav aria-label="Main (C)">
+						<ul class="hx-links">
+							<li><a href="#projects">Projects</a></li>
+							<li><a href="#posts">Posts</a></li>
+						</ul>
+					</nav>
+				</header>
+			</div>
+			<p class="specimen-note">
+				The current header, evolved: white serif on black, but the slanted
+				edge is cut into three pixel steps instead of a smooth diagonal. Keeps
+				your original idea while matching the dither language.
+			</p>
+		</section>
+
+		<!-- ============ D — Terminal bar ============ -->
+		<section class="specimen">
+			<div class="specimen-label">
+				<span class="specimen-key">D</span>
+				Terminal bar
+				<span class="meta">prompt + blinking cursor</span>
+			</div>
+			<div class="specimen-stage">
+				<header class="hx hx-d">
+					<a class="hx-d-brand" href="./index.html">
+						<span class="hx-d-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+						scaryorca<span class="hx-d-prompt">:~$</span><span class="hx-d-caret" aria-hidden="true"></span>
+					</a>
+					<nav aria-label="Main (D)">
+						<ul class="hx-links hx-links--light">
+							<li><a href="#projects">Projects</a></li>
+							<li><a href="#posts">Posts</a></li>
+						</ul>
+					</nav>
+				</header>
+			</div>
+			<p class="specimen-note">
+				A compact black terminal bar: mono prompt with a blinking cursor and
+				three checker window dots, nav on the right. Lightest-weight option;
+				reads more &ldquo;dev tool&rdquo; than &ldquo;print&rdquo;.
+			</p>
+		</section>
+	</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="{{ config.default_language }}">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>{% block title %}{{ config.title }}{% endblock title %}</title>
+		<meta name="description" content="{% block description %}{{ config.description }}{% endblock description %}">
+		<link rel="stylesheet" href="{{ get_url(path='assets/style.css') }}">
+		<link rel="alternate" type="application/atom+xml" title="{{ config.title }}" href="{{ config.base_url }}/atom.xml">
+	</head>
+	<body>
+		<header class="site-header">
+			<a class="brand" href="{{ get_url(path='@/_index.md') }}">{{ config.title }}</a>
+			<nav aria-label="Main">
+				<ul class="links">
+					<li><a href="{{ get_url(path='@/_index.md') }}#projects">Projects</a></li>
+					<li><a href="{{ get_url(path='@/_index.md') }}#posts">Posts</a></li>
+				</ul>
+			</nav>
+		</header>
+
+		<main>
+			{% block content %}{% endblock content %}
+		</main>
+
+		<footer class="site-footer">
+			<div class="footer-inner">
+				<span>&copy; {{ now() | date(format="%Y") }} {{ config.title }}</span>
+			</div>
+		</footer>
+	</body>
+</html>

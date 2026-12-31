@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page.title }} — {{ config.title }}{% endblock title %}
+{% block description %}{{ page.description | default(value=config.description) }}{% endblock description %}
+
+{% block content %}
+<article class="post">
+	<header class="post-header">
+		<a class="back-link" href="{{ get_url(path='@/_index.md') }}#posts">All posts</a>
+		<h1>{{ page.title }}</h1>
+		{% if page.description %}
+			<p class="post-lead">{{ page.description }}</p>
+		{% endif %}
+		<div class="post-meta">
+			<span class="tag"><time datetime="{{ page.date | date(format='%Y-%m-%d') }}">{{ page.date | date(format='%Y-%m-%d') }}</time></span>
+			<span class="tag">{{ page.reading_time }} min read</span>
+			{% if page.extra.tags is defined %}
+				{% for tag in page.extra.tags %}
+					<span class="tag">{{ tag }}</span>
+				{% endfor %}
+			{% endif %}
+		</div>
+	</header>
+
+	<div class="post-body">
+		{{ page.content | safe }}
+	</div>
+
+	<footer class="post-footer">
+		<a class="back-link" href="{{ get_url(path='@/_index.md') }}#posts">Back to all posts</a>
+	</footer>
+</article>
+{% endblock content %}
